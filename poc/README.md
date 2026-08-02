@@ -99,7 +99,7 @@ uv run --project .\poc --system-certs python .\poc\src\cli.py run --per-label 10
 | `train.json` | 学習用データ |
 | `dev.json` | 調整・確認用データ |
 | `test.json` | 固定評価用データ |
-| `dataset2.json` | PR由来データを現行ラベルへ変換した追加データ |
+| `dataset2.json` | PR由来データを現行ラベルへ変換し、不足ラベルを補った追加データ |
 | `train2.json` | `dataset2.json` の学習用分割 |
 | `dev2.json` | `dataset2.json` の調整・確認用分割 |
 | `test2_eval.json` | `dataset2.json` の固定評価用分割 |
