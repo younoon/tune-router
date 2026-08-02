@@ -1,1 +1,11 @@
 tmp/
+poc/artifacts/report*.md
+poc/artifacts/predictions_*.json
+poc/artifacts/*_mixed.json
+poc/artifacts/dataset2.json
+poc/artifacts/train2.json
+poc/artifacts/dev2.json
+poc/artifacts/test2*.json
+poc/artifacts/manual_iac_mix/
+poc/artifacts/qwen-router-lora/checkpoint-*/
+poc/artifacts/qwen-router-lora-mixed/
