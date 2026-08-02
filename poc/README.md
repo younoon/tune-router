@@ -104,6 +104,10 @@ uv run --project .\poc --system-certs python .\poc\src\cli.py run --per-label 10
 | `dev2.json` | `dataset2.json` の調整・確認用分割 |
 | `test2_eval.json` | `dataset2.json` の固定評価用分割 |
 | `test2.json` | 手動プロンプトリストを現行ラベルへ変換した評価データ |
+| `dataset_mixed.json` | 合成データとPR由来データを合わせた全データ |
+| `train_mixed.json` | `dataset_mixed.json` の学習用分割 |
+| `dev_mixed.json` | `dataset_mixed.json` の調整・確認用分割 |
+| `test_mixed.json` | `dataset_mixed.json` の固定評価用分割 |
 | `qwen-router-lora/` | Qwen2.5-0.5BのLoRA adapter |
 | `predictions_test.json` | test予測結果 |
 | `report.md` | 件数、精度、混同行列、誤分類例 |
