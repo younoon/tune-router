@@ -8,6 +8,47 @@ from config import LABELS, OSS_SOURCES
 from utils import enable_system_cert_store, stable_int
 
 
+IAC_GENERIC_INSTRUCTION_MARKERS = [
+    "you are a terraform security expert",
+    "analyze the following terraform configuration",
+    "provide remediation guidance",
+]
+
+IAC_SOURCE_HINTS = ["terraform", "iac", "kubernetes", "k8s", "cloudformation"]
+IAC_CODE_FIELDS = {"terraform_code", "code", "input"}
+
+
+def is_generic_iac_instruction(text: str) -> bool:
+    lowered = text.lower()
+    return all(marker in lowered for marker in IAC_GENERIC_INSTRUCTION_MARKERS)
+
+
+def is_iac_source(source_config: dict) -> bool:
+    source_blob = " ".join(
+        stringify_field(source_config.get(field))
+        for field in ("dataset", "url", "template_id")
+    ).lower()
+    prompt_fields = set(source_config.get("prompt_fields", []))
+    return any(hint in source_blob for hint in IAC_SOURCE_HINTS) or bool(
+        prompt_fields & {"terraform_code", "kubernetes_yaml"}
+    )
+
+
+def preferred_prompt_fields(source_config: dict, label: str) -> list[str]:
+    if label == "Coding" and is_iac_source(source_config):
+        return [
+            "terraform_code",
+            "kubernetes_yaml",
+            "code",
+            "input",
+            "text",
+            "instruction",
+            "prompt",
+            "question",
+        ]
+    return source_config["prompt_fields"]
+
+
 def import_dataset_deps():
     enable_system_cert_store()
     try:
@@ -48,9 +89,19 @@ def extract_user_text(row: dict, source_config: dict, label: str) -> str:
                 if text:
                     return text
 
-    for field in source_config["prompt_fields"]:
+    source_is_iac = is_iac_source(source_config)
+    for field in preferred_prompt_fields(source_config, label):
         text = stringify_field(row.get(field))
         if text:
+            if (
+                label == "Coding"
+                and source_is_iac
+                and field in {"instruction", "prompt", "question"}
+                and is_generic_iac_instruction(text)
+            ):
+                continue
+            if label == "Coding" and source_is_iac and field in IAC_CODE_FIELDS:
+                return f"Review this Terraform/IaC configuration and explain the operational risk:\n{text}"
             if label == "Security" and field in {"text", "input"} and "log" not in text.lower():
                 return f"Analyze this security event or alert:\n{text}"
             return text
@@ -80,6 +131,8 @@ def normalize_extracted_text(text: str, label: str) -> str:
 def is_usable_for_label(text: str, label: str) -> bool:
     lowered = text.lower()
     if len(text) < 12:
+        return False
+    if label == "Coding" and is_generic_iac_instruction(text):
         return False
     if label == "Storage":
         positive_terms = [
@@ -136,6 +189,14 @@ def is_usable_for_label(text: str, label: str) -> bool:
             "debug",
             "sql",
             "api",
+            "terraform",
+            "kubernetes",
+            "dockerfile",
+            "docker compose",
+            "yaml",
+            "ansible",
+            "cloudformation",
+            "helm",
             "python",
             "javascript",
             "typescript",
@@ -212,6 +273,7 @@ def build_oss_dataset(
 ) -> list[dict]:
     records: list[dict] = []
     label_names = list(LABELS)
+    seen_texts_by_label: dict[str, set[str]] = {label: set() for label in label_names}
     for label in label_names:
         source_config = OSS_SOURCES[label]
         count = 0
@@ -232,6 +294,10 @@ def build_oss_dataset(
             text = normalize_extracted_text(extract_user_text(row, source_config, label), label)
             if not is_usable_for_label(text, label):
                 continue
+            dedupe_key = text.lower()
+            if dedupe_key in seen_texts_by_label[label]:
+                continue
+            seen_texts_by_label[label].add(dedupe_key)
             source_record_id = stringify_field(
                 row.get("id")
                 or row.get("task_id")
