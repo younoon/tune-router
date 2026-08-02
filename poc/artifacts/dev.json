@@ -35826,7 +35826,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000002",
-      "text": "移行リハーサル中でZFS poolに関する問題が発生しています。scrub 後に checksum error が増えている状況です。zpool status、SMART、冗長性、交換判断の見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0001。",
+      "text": "移行リハーサル中のストレージ基盤でCeph OSDに関する問題が発生しています。storage cluster の slow ops と recovery/backfill 停滞という状況です。アプリケーションではなくストレージ担当として調査したいです。ceph -s、PG状態、OSD disk latency、容量偏りを確認する順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0001。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -35849,7 +35849,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000003",
-      "text": "本番環境でNAS NFS shareに関する問題が発生しています。特定クライアントだけ stale file handle が出る状況です。export設定、mount option、サーバーログの切り分け方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0002。",
+      "text": "本番環境のストレージ基盤でZFS poolに関する問題が発生しています。filesystem pool の scrub 後 checksum error 増加という状況です。アプリケーションではなくストレージ担当として調査したいです。zpool status、SMART、冗長性、disk交換判断の見方を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0002。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -35872,7 +35872,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000004",
-      "text": "検証環境でiSCSI LUNに関する問題が発生しています。片系pathが落ちてmultipathがdegradedになっている状況です。multipath、target、switch port、failbackの確認順序を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0003。",
+      "text": "検証環境のストレージ基盤でNAS NFS shareに関する問題が発生しています。file storage share で stale file handle が出るという状況です。アプリケーションではなくストレージ担当として調査したいです。export設定、mount option、inode、NAS側イベントログの切り分けを、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0003。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -35895,7 +35895,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000005",
-      "text": "夜間バッチ後でRAID10 arrayに関する問題が発生しています。ディスク交換後のrebuildが途中で止まる状況です。コントローラログ、予備ディスク、整合性チェックの進め方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0004。",
+      "text": "夜間バッチ後のストレージ基盤でiSCSI LUNに関する問題が発生しています。block storage volume の片系pathがdegradedになっているという状況です。アプリケーションではなくストレージ担当として調査したいです。LUN状態、target設定、multipath、volume側ログの確認順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0004。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -35918,7 +35918,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000006",
-      "text": "障害対応中でS3 bucket lifecycleに関する問題が発生しています。古いオブジェクトが想定どおりGlacierへ移行しない状況です。lifecycle rule、versioning、prefix条件、課金影響の確認方法を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0005。",
+      "text": "障害対応中のストレージ基盤でRAID10 arrayに関する問題が発生しています。disk array のrebuildが途中で止まるという状況です。アプリケーションではなくストレージ担当として調査したいです。controller log、spare disk、consistency check、書き込み保護の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0005。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -35941,7 +35941,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000007",
-      "text": "移行リハーサル中でbackup repositoryに関する問題が発生しています。増分バックアップの保存先容量が急増している状況です。保持期間、重複排除、世代管理、復元性の点検手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0006。",
+      "text": "移行リハーサル中のストレージ基盤でS3 bucket lifecycleに関する問題が発生しています。object storage の古いオブジェクトがGlacierへ移行しないという状況です。アプリケーションではなくストレージ担当として調査したいです。bucket lifecycle、versioning、prefix条件、object数と課金影響の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0006。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -35964,7 +35964,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000008",
-      "text": "本番環境でSMB shareに関する問題が発生しています。クォータ到達後に一部ユーザーだけ書き込みできない状況です。ACL、quota、ロックファイル、監査ログの見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0007。",
+      "text": "本番環境のストレージ基盤でbackup repositoryに関する問題が発生しています。backup storage の保存先容量が急増しているという状況です。アプリケーションではなくストレージ担当として調査したいです。retention、dedupe、世代管理、restore可能性の点検を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0007。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -35987,7 +35987,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000009",
-      "text": "検証環境でEBS volumeに関する問題が発生しています。snapshot 作成が長時間 pending のまま進まない状況です。I/O負荷、変更ブロック量、スナップショット依存関係の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0008。",
+      "text": "検証環境のストレージ基盤でSMB shareに関する問題が発生しています。file storage share のquota到達後に書き込みできないという状況です。アプリケーションではなくストレージ担当として調査したいです。share quota、ACL、ロックファイル、storage監査ログの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0008。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36010,7 +36010,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000010",
-      "text": "夜間バッチ後でobject storage replicationに関する問題が発生しています。別リージョンへの複製遅延が大きい状況です。replication rule、権限、未複製オブジェクト数の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0009。",
+      "text": "夜間バッチ後のストレージ基盤でEBS volumeに関する問題が発生しています。block storage snapshot が長時間 pending のまま進まないという状況です。アプリケーションではなくストレージ担当として調査したいです。volume I/O、changed block量、snapshot依存関係の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0009。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36033,7 +36033,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000011",
-      "text": "障害対応中でCeph OSDに関する問題が発生しています。slow ops が増えて recovery/backfill が進まない状況です。ceph -s、osd perf、PG状態、ディスクI/Oを順に確認する手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0010。",
+      "text": "障害対応中のストレージ基盤でobject storage replicationに関する問題が発生しています。object storage の別リージョン複製遅延が大きいという状況です。アプリケーションではなくストレージ担当として調査したいです。replication rule、bucket権限、未複製object数、storage側キューの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0010。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36056,7 +36056,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000012",
-      "text": "移行リハーサル中でZFS poolに関する問題が発生しています。scrub 後に checksum error が増えている状況です。zpool status、SMART、冗長性、交換判断の見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0011。",
+      "text": "移行リハーサル中のストレージ基盤でCeph OSDに関する問題が発生しています。storage cluster の slow ops と recovery/backfill 停滞という状況です。アプリケーションではなくストレージ担当として調査したいです。ceph -s、PG状態、OSD disk latency、容量偏りを確認する順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0011。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36079,7 +36079,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000013",
-      "text": "本番環境でNAS NFS shareに関する問題が発生しています。特定クライアントだけ stale file handle が出る状況です。export設定、mount option、サーバーログの切り分け方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0012。",
+      "text": "本番環境のストレージ基盤でZFS poolに関する問題が発生しています。filesystem pool の scrub 後 checksum error 増加という状況です。アプリケーションではなくストレージ担当として調査したいです。zpool status、SMART、冗長性、disk交換判断の見方を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0012。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36102,7 +36102,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000014",
-      "text": "検証環境でiSCSI LUNに関する問題が発生しています。片系pathが落ちてmultipathがdegradedになっている状況です。multipath、target、switch port、failbackの確認順序を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0013。",
+      "text": "検証環境のストレージ基盤でNAS NFS shareに関する問題が発生しています。file storage share で stale file handle が出るという状況です。アプリケーションではなくストレージ担当として調査したいです。export設定、mount option、inode、NAS側イベントログの切り分けを、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0013。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36125,7 +36125,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000015",
-      "text": "夜間バッチ後でRAID10 arrayに関する問題が発生しています。ディスク交換後のrebuildが途中で止まる状況です。コントローラログ、予備ディスク、整合性チェックの進め方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0014。",
+      "text": "夜間バッチ後のストレージ基盤でiSCSI LUNに関する問題が発生しています。block storage volume の片系pathがdegradedになっているという状況です。アプリケーションではなくストレージ担当として調査したいです。LUN状態、target設定、multipath、volume側ログの確認順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0014。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36148,7 +36148,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000016",
-      "text": "障害対応中でS3 bucket lifecycleに関する問題が発生しています。古いオブジェクトが想定どおりGlacierへ移行しない状況です。lifecycle rule、versioning、prefix条件、課金影響の確認方法を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0015。",
+      "text": "障害対応中のストレージ基盤でRAID10 arrayに関する問題が発生しています。disk array のrebuildが途中で止まるという状況です。アプリケーションではなくストレージ担当として調査したいです。controller log、spare disk、consistency check、書き込み保護の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0015。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36171,7 +36171,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000017",
-      "text": "移行リハーサル中でbackup repositoryに関する問題が発生しています。増分バックアップの保存先容量が急増している状況です。保持期間、重複排除、世代管理、復元性の点検手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0016。",
+      "text": "移行リハーサル中のストレージ基盤でS3 bucket lifecycleに関する問題が発生しています。object storage の古いオブジェクトがGlacierへ移行しないという状況です。アプリケーションではなくストレージ担当として調査したいです。bucket lifecycle、versioning、prefix条件、object数と課金影響の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0016。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36194,7 +36194,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000018",
-      "text": "本番環境でSMB shareに関する問題が発生しています。クォータ到達後に一部ユーザーだけ書き込みできない状況です。ACL、quota、ロックファイル、監査ログの見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0017。",
+      "text": "本番環境のストレージ基盤でbackup repositoryに関する問題が発生しています。backup storage の保存先容量が急増しているという状況です。アプリケーションではなくストレージ担当として調査したいです。retention、dedupe、世代管理、restore可能性の点検を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0017。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36217,7 +36217,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000019",
-      "text": "検証環境でEBS volumeに関する問題が発生しています。snapshot 作成が長時間 pending のまま進まない状況です。I/O負荷、変更ブロック量、スナップショット依存関係の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0018。",
+      "text": "検証環境のストレージ基盤でSMB shareに関する問題が発生しています。file storage share のquota到達後に書き込みできないという状況です。アプリケーションではなくストレージ担当として調査したいです。share quota、ACL、ロックファイル、storage監査ログの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0018。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36240,7 +36240,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000020",
-      "text": "夜間バッチ後でobject storage replicationに関する問題が発生しています。別リージョンへの複製遅延が大きい状況です。replication rule、権限、未複製オブジェクト数の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0019。",
+      "text": "夜間バッチ後のストレージ基盤でEBS volumeに関する問題が発生しています。block storage snapshot が長時間 pending のまま進まないという状況です。アプリケーションではなくストレージ担当として調査したいです。volume I/O、changed block量、snapshot依存関係の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0019。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36263,7 +36263,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000021",
-      "text": "障害対応中でCeph OSDに関する問題が発生しています。slow ops が増えて recovery/backfill が進まない状況です。ceph -s、osd perf、PG状態、ディスクI/Oを順に確認する手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0020。",
+      "text": "障害対応中のストレージ基盤でobject storage replicationに関する問題が発生しています。object storage の別リージョン複製遅延が大きいという状況です。アプリケーションではなくストレージ担当として調査したいです。replication rule、bucket権限、未複製object数、storage側キューの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0020。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36286,7 +36286,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000022",
-      "text": "移行リハーサル中でZFS poolに関する問題が発生しています。scrub 後に checksum error が増えている状況です。zpool status、SMART、冗長性、交換判断の見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0021。",
+      "text": "移行リハーサル中のストレージ基盤でCeph OSDに関する問題が発生しています。storage cluster の slow ops と recovery/backfill 停滞という状況です。アプリケーションではなくストレージ担当として調査したいです。ceph -s、PG状態、OSD disk latency、容量偏りを確認する順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0021。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36309,7 +36309,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000023",
-      "text": "本番環境でNAS NFS shareに関する問題が発生しています。特定クライアントだけ stale file handle が出る状況です。export設定、mount option、サーバーログの切り分け方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0022。",
+      "text": "本番環境のストレージ基盤でZFS poolに関する問題が発生しています。filesystem pool の scrub 後 checksum error 増加という状況です。アプリケーションではなくストレージ担当として調査したいです。zpool status、SMART、冗長性、disk交換判断の見方を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0022。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36332,7 +36332,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000024",
-      "text": "検証環境でiSCSI LUNに関する問題が発生しています。片系pathが落ちてmultipathがdegradedになっている状況です。multipath、target、switch port、failbackの確認順序を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0023。",
+      "text": "検証環境のストレージ基盤でNAS NFS shareに関する問題が発生しています。file storage share で stale file handle が出るという状況です。アプリケーションではなくストレージ担当として調査したいです。export設定、mount option、inode、NAS側イベントログの切り分けを、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0023。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36355,7 +36355,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000025",
-      "text": "夜間バッチ後でRAID10 arrayに関する問題が発生しています。ディスク交換後のrebuildが途中で止まる状況です。コントローラログ、予備ディスク、整合性チェックの進め方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0024。",
+      "text": "夜間バッチ後のストレージ基盤でiSCSI LUNに関する問題が発生しています。block storage volume の片系pathがdegradedになっているという状況です。アプリケーションではなくストレージ担当として調査したいです。LUN状態、target設定、multipath、volume側ログの確認順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0024。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36378,7 +36378,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000026",
-      "text": "障害対応中でS3 bucket lifecycleに関する問題が発生しています。古いオブジェクトが想定どおりGlacierへ移行しない状況です。lifecycle rule、versioning、prefix条件、課金影響の確認方法を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0025。",
+      "text": "障害対応中のストレージ基盤でRAID10 arrayに関する問題が発生しています。disk array のrebuildが途中で止まるという状況です。アプリケーションではなくストレージ担当として調査したいです。controller log、spare disk、consistency check、書き込み保護の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0025。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36401,7 +36401,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000027",
-      "text": "移行リハーサル中でbackup repositoryに関する問題が発生しています。増分バックアップの保存先容量が急増している状況です。保持期間、重複排除、世代管理、復元性の点検手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0026。",
+      "text": "移行リハーサル中のストレージ基盤でS3 bucket lifecycleに関する問題が発生しています。object storage の古いオブジェクトがGlacierへ移行しないという状況です。アプリケーションではなくストレージ担当として調査したいです。bucket lifecycle、versioning、prefix条件、object数と課金影響の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0026。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36424,7 +36424,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000028",
-      "text": "本番環境でSMB shareに関する問題が発生しています。クォータ到達後に一部ユーザーだけ書き込みできない状況です。ACL、quota、ロックファイル、監査ログの見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0027。",
+      "text": "本番環境のストレージ基盤でbackup repositoryに関する問題が発生しています。backup storage の保存先容量が急増しているという状況です。アプリケーションではなくストレージ担当として調査したいです。retention、dedupe、世代管理、restore可能性の点検を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0027。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36447,7 +36447,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000029",
-      "text": "検証環境でEBS volumeに関する問題が発生しています。snapshot 作成が長時間 pending のまま進まない状況です。I/O負荷、変更ブロック量、スナップショット依存関係の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0028。",
+      "text": "検証環境のストレージ基盤でSMB shareに関する問題が発生しています。file storage share のquota到達後に書き込みできないという状況です。アプリケーションではなくストレージ担当として調査したいです。share quota、ACL、ロックファイル、storage監査ログの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0028。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36470,7 +36470,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000030",
-      "text": "夜間バッチ後でobject storage replicationに関する問題が発生しています。別リージョンへの複製遅延が大きい状況です。replication rule、権限、未複製オブジェクト数の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0029。",
+      "text": "夜間バッチ後のストレージ基盤でEBS volumeに関する問題が発生しています。block storage snapshot が長時間 pending のまま進まないという状況です。アプリケーションではなくストレージ担当として調査したいです。volume I/O、changed block量、snapshot依存関係の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0029。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36493,7 +36493,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000031",
-      "text": "障害対応中でCeph OSDに関する問題が発生しています。slow ops が増えて recovery/backfill が進まない状況です。ceph -s、osd perf、PG状態、ディスクI/Oを順に確認する手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0030。",
+      "text": "障害対応中のストレージ基盤でobject storage replicationに関する問題が発生しています。object storage の別リージョン複製遅延が大きいという状況です。アプリケーションではなくストレージ担当として調査したいです。replication rule、bucket権限、未複製object数、storage側キューの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0030。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36516,7 +36516,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000032",
-      "text": "移行リハーサル中でZFS poolに関する問題が発生しています。scrub 後に checksum error が増えている状況です。zpool status、SMART、冗長性、交換判断の見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0031。",
+      "text": "移行リハーサル中のストレージ基盤でCeph OSDに関する問題が発生しています。storage cluster の slow ops と recovery/backfill 停滞という状況です。アプリケーションではなくストレージ担当として調査したいです。ceph -s、PG状態、OSD disk latency、容量偏りを確認する順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0031。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36539,7 +36539,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000033",
-      "text": "本番環境でNAS NFS shareに関する問題が発生しています。特定クライアントだけ stale file handle が出る状況です。export設定、mount option、サーバーログの切り分け方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0032。",
+      "text": "本番環境のストレージ基盤でZFS poolに関する問題が発生しています。filesystem pool の scrub 後 checksum error 増加という状況です。アプリケーションではなくストレージ担当として調査したいです。zpool status、SMART、冗長性、disk交換判断の見方を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0032。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36562,7 +36562,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000034",
-      "text": "検証環境でiSCSI LUNに関する問題が発生しています。片系pathが落ちてmultipathがdegradedになっている状況です。multipath、target、switch port、failbackの確認順序を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0033。",
+      "text": "検証環境のストレージ基盤でNAS NFS shareに関する問題が発生しています。file storage share で stale file handle が出るという状況です。アプリケーションではなくストレージ担当として調査したいです。export設定、mount option、inode、NAS側イベントログの切り分けを、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0033。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36585,7 +36585,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000035",
-      "text": "夜間バッチ後でRAID10 arrayに関する問題が発生しています。ディスク交換後のrebuildが途中で止まる状況です。コントローラログ、予備ディスク、整合性チェックの進め方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0034。",
+      "text": "夜間バッチ後のストレージ基盤でiSCSI LUNに関する問題が発生しています。block storage volume の片系pathがdegradedになっているという状況です。アプリケーションではなくストレージ担当として調査したいです。LUN状態、target設定、multipath、volume側ログの確認順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0034。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36608,7 +36608,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000036",
-      "text": "障害対応中でS3 bucket lifecycleに関する問題が発生しています。古いオブジェクトが想定どおりGlacierへ移行しない状況です。lifecycle rule、versioning、prefix条件、課金影響の確認方法を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0035。",
+      "text": "障害対応中のストレージ基盤でRAID10 arrayに関する問題が発生しています。disk array のrebuildが途中で止まるという状況です。アプリケーションではなくストレージ担当として調査したいです。controller log、spare disk、consistency check、書き込み保護の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0035。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36631,7 +36631,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000037",
-      "text": "移行リハーサル中でbackup repositoryに関する問題が発生しています。増分バックアップの保存先容量が急増している状況です。保持期間、重複排除、世代管理、復元性の点検手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0036。",
+      "text": "移行リハーサル中のストレージ基盤でS3 bucket lifecycleに関する問題が発生しています。object storage の古いオブジェクトがGlacierへ移行しないという状況です。アプリケーションではなくストレージ担当として調査したいです。bucket lifecycle、versioning、prefix条件、object数と課金影響の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0036。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36654,7 +36654,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000038",
-      "text": "本番環境でSMB shareに関する問題が発生しています。クォータ到達後に一部ユーザーだけ書き込みできない状況です。ACL、quota、ロックファイル、監査ログの見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0037。",
+      "text": "本番環境のストレージ基盤でbackup repositoryに関する問題が発生しています。backup storage の保存先容量が急増しているという状況です。アプリケーションではなくストレージ担当として調査したいです。retention、dedupe、世代管理、restore可能性の点検を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0037。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36677,7 +36677,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000039",
-      "text": "検証環境でEBS volumeに関する問題が発生しています。snapshot 作成が長時間 pending のまま進まない状況です。I/O負荷、変更ブロック量、スナップショット依存関係の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0038。",
+      "text": "検証環境のストレージ基盤でSMB shareに関する問題が発生しています。file storage share のquota到達後に書き込みできないという状況です。アプリケーションではなくストレージ担当として調査したいです。share quota、ACL、ロックファイル、storage監査ログの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0038。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36700,7 +36700,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000040",
-      "text": "夜間バッチ後でobject storage replicationに関する問題が発生しています。別リージョンへの複製遅延が大きい状況です。replication rule、権限、未複製オブジェクト数の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0039。",
+      "text": "夜間バッチ後のストレージ基盤でEBS volumeに関する問題が発生しています。block storage snapshot が長時間 pending のまま進まないという状況です。アプリケーションではなくストレージ担当として調査したいです。volume I/O、changed block量、snapshot依存関係の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0039。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36723,7 +36723,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000041",
-      "text": "障害対応中でCeph OSDに関する問題が発生しています。slow ops が増えて recovery/backfill が進まない状況です。ceph -s、osd perf、PG状態、ディスクI/Oを順に確認する手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0040。",
+      "text": "障害対応中のストレージ基盤でobject storage replicationに関する問題が発生しています。object storage の別リージョン複製遅延が大きいという状況です。アプリケーションではなくストレージ担当として調査したいです。replication rule、bucket権限、未複製object数、storage側キューの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0040。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36746,7 +36746,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000042",
-      "text": "移行リハーサル中でZFS poolに関する問題が発生しています。scrub 後に checksum error が増えている状況です。zpool status、SMART、冗長性、交換判断の見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0041。",
+      "text": "移行リハーサル中のストレージ基盤でCeph OSDに関する問題が発生しています。storage cluster の slow ops と recovery/backfill 停滞という状況です。アプリケーションではなくストレージ担当として調査したいです。ceph -s、PG状態、OSD disk latency、容量偏りを確認する順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0041。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36769,7 +36769,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000043",
-      "text": "本番環境でNAS NFS shareに関する問題が発生しています。特定クライアントだけ stale file handle が出る状況です。export設定、mount option、サーバーログの切り分け方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0042。",
+      "text": "本番環境のストレージ基盤でZFS poolに関する問題が発生しています。filesystem pool の scrub 後 checksum error 増加という状況です。アプリケーションではなくストレージ担当として調査したいです。zpool status、SMART、冗長性、disk交換判断の見方を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0042。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36792,7 +36792,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000044",
-      "text": "検証環境でiSCSI LUNに関する問題が発生しています。片系pathが落ちてmultipathがdegradedになっている状況です。multipath、target、switch port、failbackの確認順序を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0043。",
+      "text": "検証環境のストレージ基盤でNAS NFS shareに関する問題が発生しています。file storage share で stale file handle が出るという状況です。アプリケーションではなくストレージ担当として調査したいです。export設定、mount option、inode、NAS側イベントログの切り分けを、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0043。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36815,7 +36815,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000045",
-      "text": "夜間バッチ後でRAID10 arrayに関する問題が発生しています。ディスク交換後のrebuildが途中で止まる状況です。コントローラログ、予備ディスク、整合性チェックの進め方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0044。",
+      "text": "夜間バッチ後のストレージ基盤でiSCSI LUNに関する問題が発生しています。block storage volume の片系pathがdegradedになっているという状況です。アプリケーションではなくストレージ担当として調査したいです。LUN状態、target設定、multipath、volume側ログの確認順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0044。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36838,7 +36838,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000046",
-      "text": "障害対応中でS3 bucket lifecycleに関する問題が発生しています。古いオブジェクトが想定どおりGlacierへ移行しない状況です。lifecycle rule、versioning、prefix条件、課金影響の確認方法を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0045。",
+      "text": "障害対応中のストレージ基盤でRAID10 arrayに関する問題が発生しています。disk array のrebuildが途中で止まるという状況です。アプリケーションではなくストレージ担当として調査したいです。controller log、spare disk、consistency check、書き込み保護の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0045。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36861,7 +36861,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000047",
-      "text": "移行リハーサル中でbackup repositoryに関する問題が発生しています。増分バックアップの保存先容量が急増している状況です。保持期間、重複排除、世代管理、復元性の点検手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0046。",
+      "text": "移行リハーサル中のストレージ基盤でS3 bucket lifecycleに関する問題が発生しています。object storage の古いオブジェクトがGlacierへ移行しないという状況です。アプリケーションではなくストレージ担当として調査したいです。bucket lifecycle、versioning、prefix条件、object数と課金影響の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0046。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36884,7 +36884,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000048",
-      "text": "本番環境でSMB shareに関する問題が発生しています。クォータ到達後に一部ユーザーだけ書き込みできない状況です。ACL、quota、ロックファイル、監査ログの見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0047。",
+      "text": "本番環境のストレージ基盤でbackup repositoryに関する問題が発生しています。backup storage の保存先容量が急増しているという状況です。アプリケーションではなくストレージ担当として調査したいです。retention、dedupe、世代管理、restore可能性の点検を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0047。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36907,7 +36907,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000049",
-      "text": "検証環境でEBS volumeに関する問題が発生しています。snapshot 作成が長時間 pending のまま進まない状況です。I/O負荷、変更ブロック量、スナップショット依存関係の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0048。",
+      "text": "検証環境のストレージ基盤でSMB shareに関する問題が発生しています。file storage share のquota到達後に書き込みできないという状況です。アプリケーションではなくストレージ担当として調査したいです。share quota、ACL、ロックファイル、storage監査ログの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0048。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36930,7 +36930,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000050",
-      "text": "夜間バッチ後でobject storage replicationに関する問題が発生しています。別リージョンへの複製遅延が大きい状況です。replication rule、権限、未複製オブジェクト数の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0049。",
+      "text": "夜間バッチ後のストレージ基盤でEBS volumeに関する問題が発生しています。block storage snapshot が長時間 pending のまま進まないという状況です。アプリケーションではなくストレージ担当として調査したいです。volume I/O、changed block量、snapshot依存関係の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0049。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36953,7 +36953,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000051",
-      "text": "障害対応中でCeph OSDに関する問題が発生しています。slow ops が増えて recovery/backfill が進まない状況です。ceph -s、osd perf、PG状態、ディスクI/Oを順に確認する手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0050。",
+      "text": "障害対応中のストレージ基盤でobject storage replicationに関する問題が発生しています。object storage の別リージョン複製遅延が大きいという状況です。アプリケーションではなくストレージ担当として調査したいです。replication rule、bucket権限、未複製object数、storage側キューの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0050。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36976,7 +36976,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000052",
-      "text": "移行リハーサル中でZFS poolに関する問題が発生しています。scrub 後に checksum error が増えている状況です。zpool status、SMART、冗長性、交換判断の見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0051。",
+      "text": "移行リハーサル中のストレージ基盤でCeph OSDに関する問題が発生しています。storage cluster の slow ops と recovery/backfill 停滞という状況です。アプリケーションではなくストレージ担当として調査したいです。ceph -s、PG状態、OSD disk latency、容量偏りを確認する順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0051。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -36999,7 +36999,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000053",
-      "text": "本番環境でNAS NFS shareに関する問題が発生しています。特定クライアントだけ stale file handle が出る状況です。export設定、mount option、サーバーログの切り分け方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0052。",
+      "text": "本番環境のストレージ基盤でZFS poolに関する問題が発生しています。filesystem pool の scrub 後 checksum error 増加という状況です。アプリケーションではなくストレージ担当として調査したいです。zpool status、SMART、冗長性、disk交換判断の見方を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0052。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37022,7 +37022,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000054",
-      "text": "検証環境でiSCSI LUNに関する問題が発生しています。片系pathが落ちてmultipathがdegradedになっている状況です。multipath、target、switch port、failbackの確認順序を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0053。",
+      "text": "検証環境のストレージ基盤でNAS NFS shareに関する問題が発生しています。file storage share で stale file handle が出るという状況です。アプリケーションではなくストレージ担当として調査したいです。export設定、mount option、inode、NAS側イベントログの切り分けを、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0053。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37045,7 +37045,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000055",
-      "text": "夜間バッチ後でRAID10 arrayに関する問題が発生しています。ディスク交換後のrebuildが途中で止まる状況です。コントローラログ、予備ディスク、整合性チェックの進め方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0054。",
+      "text": "夜間バッチ後のストレージ基盤でiSCSI LUNに関する問題が発生しています。block storage volume の片系pathがdegradedになっているという状況です。アプリケーションではなくストレージ担当として調査したいです。LUN状態、target設定、multipath、volume側ログの確認順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0054。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37068,7 +37068,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000056",
-      "text": "障害対応中でS3 bucket lifecycleに関する問題が発生しています。古いオブジェクトが想定どおりGlacierへ移行しない状況です。lifecycle rule、versioning、prefix条件、課金影響の確認方法を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0055。",
+      "text": "障害対応中のストレージ基盤でRAID10 arrayに関する問題が発生しています。disk array のrebuildが途中で止まるという状況です。アプリケーションではなくストレージ担当として調査したいです。controller log、spare disk、consistency check、書き込み保護の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0055。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37091,7 +37091,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000057",
-      "text": "移行リハーサル中でbackup repositoryに関する問題が発生しています。増分バックアップの保存先容量が急増している状況です。保持期間、重複排除、世代管理、復元性の点検手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0056。",
+      "text": "移行リハーサル中のストレージ基盤でS3 bucket lifecycleに関する問題が発生しています。object storage の古いオブジェクトがGlacierへ移行しないという状況です。アプリケーションではなくストレージ担当として調査したいです。bucket lifecycle、versioning、prefix条件、object数と課金影響の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0056。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37114,7 +37114,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000058",
-      "text": "本番環境でSMB shareに関する問題が発生しています。クォータ到達後に一部ユーザーだけ書き込みできない状況です。ACL、quota、ロックファイル、監査ログの見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0057。",
+      "text": "本番環境のストレージ基盤でbackup repositoryに関する問題が発生しています。backup storage の保存先容量が急増しているという状況です。アプリケーションではなくストレージ担当として調査したいです。retention、dedupe、世代管理、restore可能性の点検を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0057。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37137,7 +37137,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000059",
-      "text": "検証環境でEBS volumeに関する問題が発生しています。snapshot 作成が長時間 pending のまま進まない状況です。I/O負荷、変更ブロック量、スナップショット依存関係の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0058。",
+      "text": "検証環境のストレージ基盤でSMB shareに関する問題が発生しています。file storage share のquota到達後に書き込みできないという状況です。アプリケーションではなくストレージ担当として調査したいです。share quota、ACL、ロックファイル、storage監査ログの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0058。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37160,7 +37160,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000060",
-      "text": "夜間バッチ後でobject storage replicationに関する問題が発生しています。別リージョンへの複製遅延が大きい状況です。replication rule、権限、未複製オブジェクト数の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0059。",
+      "text": "夜間バッチ後のストレージ基盤でEBS volumeに関する問題が発生しています。block storage snapshot が長時間 pending のまま進まないという状況です。アプリケーションではなくストレージ担当として調査したいです。volume I/O、changed block量、snapshot依存関係の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0059。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37183,7 +37183,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000061",
-      "text": "障害対応中でCeph OSDに関する問題が発生しています。slow ops が増えて recovery/backfill が進まない状況です。ceph -s、osd perf、PG状態、ディスクI/Oを順に確認する手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0060。",
+      "text": "障害対応中のストレージ基盤でobject storage replicationに関する問題が発生しています。object storage の別リージョン複製遅延が大きいという状況です。アプリケーションではなくストレージ担当として調査したいです。replication rule、bucket権限、未複製object数、storage側キューの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0060。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37206,7 +37206,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000062",
-      "text": "移行リハーサル中でZFS poolに関する問題が発生しています。scrub 後に checksum error が増えている状況です。zpool status、SMART、冗長性、交換判断の見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0061。",
+      "text": "移行リハーサル中のストレージ基盤でCeph OSDに関する問題が発生しています。storage cluster の slow ops と recovery/backfill 停滞という状況です。アプリケーションではなくストレージ担当として調査したいです。ceph -s、PG状態、OSD disk latency、容量偏りを確認する順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0061。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37229,7 +37229,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000063",
-      "text": "本番環境でNAS NFS shareに関する問題が発生しています。特定クライアントだけ stale file handle が出る状況です。export設定、mount option、サーバーログの切り分け方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0062。",
+      "text": "本番環境のストレージ基盤でZFS poolに関する問題が発生しています。filesystem pool の scrub 後 checksum error 増加という状況です。アプリケーションではなくストレージ担当として調査したいです。zpool status、SMART、冗長性、disk交換判断の見方を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0062。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37252,7 +37252,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000064",
-      "text": "検証環境でiSCSI LUNに関する問題が発生しています。片系pathが落ちてmultipathがdegradedになっている状況です。multipath、target、switch port、failbackの確認順序を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0063。",
+      "text": "検証環境のストレージ基盤でNAS NFS shareに関する問題が発生しています。file storage share で stale file handle が出るという状況です。アプリケーションではなくストレージ担当として調査したいです。export設定、mount option、inode、NAS側イベントログの切り分けを、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0063。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37275,7 +37275,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000065",
-      "text": "夜間バッチ後でRAID10 arrayに関する問題が発生しています。ディスク交換後のrebuildが途中で止まる状況です。コントローラログ、予備ディスク、整合性チェックの進め方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0064。",
+      "text": "夜間バッチ後のストレージ基盤でiSCSI LUNに関する問題が発生しています。block storage volume の片系pathがdegradedになっているという状況です。アプリケーションではなくストレージ担当として調査したいです。LUN状態、target設定、multipath、volume側ログの確認順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0064。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37298,7 +37298,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000066",
-      "text": "障害対応中でS3 bucket lifecycleに関する問題が発生しています。古いオブジェクトが想定どおりGlacierへ移行しない状況です。lifecycle rule、versioning、prefix条件、課金影響の確認方法を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0065。",
+      "text": "障害対応中のストレージ基盤でRAID10 arrayに関する問題が発生しています。disk array のrebuildが途中で止まるという状況です。アプリケーションではなくストレージ担当として調査したいです。controller log、spare disk、consistency check、書き込み保護の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0065。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37321,7 +37321,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000067",
-      "text": "移行リハーサル中でbackup repositoryに関する問題が発生しています。増分バックアップの保存先容量が急増している状況です。保持期間、重複排除、世代管理、復元性の点検手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0066。",
+      "text": "移行リハーサル中のストレージ基盤でS3 bucket lifecycleに関する問題が発生しています。object storage の古いオブジェクトがGlacierへ移行しないという状況です。アプリケーションではなくストレージ担当として調査したいです。bucket lifecycle、versioning、prefix条件、object数と課金影響の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0066。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37344,7 +37344,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000068",
-      "text": "本番環境でSMB shareに関する問題が発生しています。クォータ到達後に一部ユーザーだけ書き込みできない状況です。ACL、quota、ロックファイル、監査ログの見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0067。",
+      "text": "本番環境のストレージ基盤でbackup repositoryに関する問題が発生しています。backup storage の保存先容量が急増しているという状況です。アプリケーションではなくストレージ担当として調査したいです。retention、dedupe、世代管理、restore可能性の点検を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0067。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37367,7 +37367,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000069",
-      "text": "検証環境でEBS volumeに関する問題が発生しています。snapshot 作成が長時間 pending のまま進まない状況です。I/O負荷、変更ブロック量、スナップショット依存関係の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0068。",
+      "text": "検証環境のストレージ基盤でSMB shareに関する問題が発生しています。file storage share のquota到達後に書き込みできないという状況です。アプリケーションではなくストレージ担当として調査したいです。share quota、ACL、ロックファイル、storage監査ログの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0068。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37390,7 +37390,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000070",
-      "text": "夜間バッチ後でobject storage replicationに関する問題が発生しています。別リージョンへの複製遅延が大きい状況です。replication rule、権限、未複製オブジェクト数の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0069。",
+      "text": "夜間バッチ後のストレージ基盤でEBS volumeに関する問題が発生しています。block storage snapshot が長時間 pending のまま進まないという状況です。アプリケーションではなくストレージ担当として調査したいです。volume I/O、changed block量、snapshot依存関係の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0069。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37413,7 +37413,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000071",
-      "text": "障害対応中でCeph OSDに関する問題が発生しています。slow ops が増えて recovery/backfill が進まない状況です。ceph -s、osd perf、PG状態、ディスクI/Oを順に確認する手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0070。",
+      "text": "障害対応中のストレージ基盤でobject storage replicationに関する問題が発生しています。object storage の別リージョン複製遅延が大きいという状況です。アプリケーションではなくストレージ担当として調査したいです。replication rule、bucket権限、未複製object数、storage側キューの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0070。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37436,7 +37436,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000072",
-      "text": "移行リハーサル中でZFS poolに関する問題が発生しています。scrub 後に checksum error が増えている状況です。zpool status、SMART、冗長性、交換判断の見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0071。",
+      "text": "移行リハーサル中のストレージ基盤でCeph OSDに関する問題が発生しています。storage cluster の slow ops と recovery/backfill 停滞という状況です。アプリケーションではなくストレージ担当として調査したいです。ceph -s、PG状態、OSD disk latency、容量偏りを確認する順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0071。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37459,7 +37459,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000073",
-      "text": "本番環境でNAS NFS shareに関する問題が発生しています。特定クライアントだけ stale file handle が出る状況です。export設定、mount option、サーバーログの切り分け方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0072。",
+      "text": "本番環境のストレージ基盤でZFS poolに関する問題が発生しています。filesystem pool の scrub 後 checksum error 増加という状況です。アプリケーションではなくストレージ担当として調査したいです。zpool status、SMART、冗長性、disk交換判断の見方を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0072。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37482,7 +37482,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000074",
-      "text": "検証環境でiSCSI LUNに関する問題が発生しています。片系pathが落ちてmultipathがdegradedになっている状況です。multipath、target、switch port、failbackの確認順序を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0073。",
+      "text": "検証環境のストレージ基盤でNAS NFS shareに関する問題が発生しています。file storage share で stale file handle が出るという状況です。アプリケーションではなくストレージ担当として調査したいです。export設定、mount option、inode、NAS側イベントログの切り分けを、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0073。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37505,7 +37505,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000075",
-      "text": "夜間バッチ後でRAID10 arrayに関する問題が発生しています。ディスク交換後のrebuildが途中で止まる状況です。コントローラログ、予備ディスク、整合性チェックの進め方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0074。",
+      "text": "夜間バッチ後のストレージ基盤でiSCSI LUNに関する問題が発生しています。block storage volume の片系pathがdegradedになっているという状況です。アプリケーションではなくストレージ担当として調査したいです。LUN状態、target設定、multipath、volume側ログの確認順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0074。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37528,7 +37528,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000076",
-      "text": "障害対応中でS3 bucket lifecycleに関する問題が発生しています。古いオブジェクトが想定どおりGlacierへ移行しない状況です。lifecycle rule、versioning、prefix条件、課金影響の確認方法を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0075。",
+      "text": "障害対応中のストレージ基盤でRAID10 arrayに関する問題が発生しています。disk array のrebuildが途中で止まるという状況です。アプリケーションではなくストレージ担当として調査したいです。controller log、spare disk、consistency check、書き込み保護の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0075。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37551,7 +37551,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000077",
-      "text": "移行リハーサル中でbackup repositoryに関する問題が発生しています。増分バックアップの保存先容量が急増している状況です。保持期間、重複排除、世代管理、復元性の点検手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0076。",
+      "text": "移行リハーサル中のストレージ基盤でS3 bucket lifecycleに関する問題が発生しています。object storage の古いオブジェクトがGlacierへ移行しないという状況です。アプリケーションではなくストレージ担当として調査したいです。bucket lifecycle、versioning、prefix条件、object数と課金影響の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0076。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37574,7 +37574,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000078",
-      "text": "本番環境でSMB shareに関する問題が発生しています。クォータ到達後に一部ユーザーだけ書き込みできない状況です。ACL、quota、ロックファイル、監査ログの見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0077。",
+      "text": "本番環境のストレージ基盤でbackup repositoryに関する問題が発生しています。backup storage の保存先容量が急増しているという状況です。アプリケーションではなくストレージ担当として調査したいです。retention、dedupe、世代管理、restore可能性の点検を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0077。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37597,7 +37597,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000079",
-      "text": "検証環境でEBS volumeに関する問題が発生しています。snapshot 作成が長時間 pending のまま進まない状況です。I/O負荷、変更ブロック量、スナップショット依存関係の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0078。",
+      "text": "検証環境のストレージ基盤でSMB shareに関する問題が発生しています。file storage share のquota到達後に書き込みできないという状況です。アプリケーションではなくストレージ担当として調査したいです。share quota、ACL、ロックファイル、storage監査ログの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0078。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37620,7 +37620,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000080",
-      "text": "夜間バッチ後でobject storage replicationに関する問題が発生しています。別リージョンへの複製遅延が大きい状況です。replication rule、権限、未複製オブジェクト数の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0079。",
+      "text": "夜間バッチ後のストレージ基盤でEBS volumeに関する問題が発生しています。block storage snapshot が長時間 pending のまま進まないという状況です。アプリケーションではなくストレージ担当として調査したいです。volume I/O、changed block量、snapshot依存関係の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0079。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37643,7 +37643,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000081",
-      "text": "障害対応中でCeph OSDに関する問題が発生しています。slow ops が増えて recovery/backfill が進まない状況です。ceph -s、osd perf、PG状態、ディスクI/Oを順に確認する手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0080。",
+      "text": "障害対応中のストレージ基盤でobject storage replicationに関する問題が発生しています。object storage の別リージョン複製遅延が大きいという状況です。アプリケーションではなくストレージ担当として調査したいです。replication rule、bucket権限、未複製object数、storage側キューの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0080。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37666,7 +37666,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000082",
-      "text": "移行リハーサル中でZFS poolに関する問題が発生しています。scrub 後に checksum error が増えている状況です。zpool status、SMART、冗長性、交換判断の見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0081。",
+      "text": "移行リハーサル中のストレージ基盤でCeph OSDに関する問題が発生しています。storage cluster の slow ops と recovery/backfill 停滞という状況です。アプリケーションではなくストレージ担当として調査したいです。ceph -s、PG状態、OSD disk latency、容量偏りを確認する順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0081。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37689,7 +37689,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000083",
-      "text": "本番環境でNAS NFS shareに関する問題が発生しています。特定クライアントだけ stale file handle が出る状況です。export設定、mount option、サーバーログの切り分け方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0082。",
+      "text": "本番環境のストレージ基盤でZFS poolに関する問題が発生しています。filesystem pool の scrub 後 checksum error 増加という状況です。アプリケーションではなくストレージ担当として調査したいです。zpool status、SMART、冗長性、disk交換判断の見方を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0082。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37712,7 +37712,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000084",
-      "text": "検証環境でiSCSI LUNに関する問題が発生しています。片系pathが落ちてmultipathがdegradedになっている状況です。multipath、target、switch port、failbackの確認順序を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0083。",
+      "text": "検証環境のストレージ基盤でNAS NFS shareに関する問題が発生しています。file storage share で stale file handle が出るという状況です。アプリケーションではなくストレージ担当として調査したいです。export設定、mount option、inode、NAS側イベントログの切り分けを、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0083。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37735,7 +37735,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000085",
-      "text": "夜間バッチ後でRAID10 arrayに関する問題が発生しています。ディスク交換後のrebuildが途中で止まる状況です。コントローラログ、予備ディスク、整合性チェックの進め方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0084。",
+      "text": "夜間バッチ後のストレージ基盤でiSCSI LUNに関する問題が発生しています。block storage volume の片系pathがdegradedになっているという状況です。アプリケーションではなくストレージ担当として調査したいです。LUN状態、target設定、multipath、volume側ログの確認順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0084。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37758,7 +37758,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000086",
-      "text": "障害対応中でS3 bucket lifecycleに関する問題が発生しています。古いオブジェクトが想定どおりGlacierへ移行しない状況です。lifecycle rule、versioning、prefix条件、課金影響の確認方法を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0085。",
+      "text": "障害対応中のストレージ基盤でRAID10 arrayに関する問題が発生しています。disk array のrebuildが途中で止まるという状況です。アプリケーションではなくストレージ担当として調査したいです。controller log、spare disk、consistency check、書き込み保護の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0085。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37781,7 +37781,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000087",
-      "text": "移行リハーサル中でbackup repositoryに関する問題が発生しています。増分バックアップの保存先容量が急増している状況です。保持期間、重複排除、世代管理、復元性の点検手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0086。",
+      "text": "移行リハーサル中のストレージ基盤でS3 bucket lifecycleに関する問題が発生しています。object storage の古いオブジェクトがGlacierへ移行しないという状況です。アプリケーションではなくストレージ担当として調査したいです。bucket lifecycle、versioning、prefix条件、object数と課金影響の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0086。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37804,7 +37804,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000088",
-      "text": "本番環境でSMB shareに関する問題が発生しています。クォータ到達後に一部ユーザーだけ書き込みできない状況です。ACL、quota、ロックファイル、監査ログの見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0087。",
+      "text": "本番環境のストレージ基盤でbackup repositoryに関する問題が発生しています。backup storage の保存先容量が急増しているという状況です。アプリケーションではなくストレージ担当として調査したいです。retention、dedupe、世代管理、restore可能性の点検を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0087。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37827,7 +37827,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000089",
-      "text": "検証環境でEBS volumeに関する問題が発生しています。snapshot 作成が長時間 pending のまま進まない状況です。I/O負荷、変更ブロック量、スナップショット依存関係の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0088。",
+      "text": "検証環境のストレージ基盤でSMB shareに関する問題が発生しています。file storage share のquota到達後に書き込みできないという状況です。アプリケーションではなくストレージ担当として調査したいです。share quota、ACL、ロックファイル、storage監査ログの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0088。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37850,7 +37850,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000090",
-      "text": "夜間バッチ後でobject storage replicationに関する問題が発生しています。別リージョンへの複製遅延が大きい状況です。replication rule、権限、未複製オブジェクト数の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0089。",
+      "text": "夜間バッチ後のストレージ基盤でEBS volumeに関する問題が発生しています。block storage snapshot が長時間 pending のまま進まないという状況です。アプリケーションではなくストレージ担当として調査したいです。volume I/O、changed block量、snapshot依存関係の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0089。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37873,7 +37873,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000091",
-      "text": "障害対応中でCeph OSDに関する問題が発生しています。slow ops が増えて recovery/backfill が進まない状況です。ceph -s、osd perf、PG状態、ディスクI/Oを順に確認する手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0090。",
+      "text": "障害対応中のストレージ基盤でobject storage replicationに関する問題が発生しています。object storage の別リージョン複製遅延が大きいという状況です。アプリケーションではなくストレージ担当として調査したいです。replication rule、bucket権限、未複製object数、storage側キューの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0090。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37896,7 +37896,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000092",
-      "text": "移行リハーサル中でZFS poolに関する問題が発生しています。scrub 後に checksum error が増えている状況です。zpool status、SMART、冗長性、交換判断の見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0091。",
+      "text": "移行リハーサル中のストレージ基盤でCeph OSDに関する問題が発生しています。storage cluster の slow ops と recovery/backfill 停滞という状況です。アプリケーションではなくストレージ担当として調査したいです。ceph -s、PG状態、OSD disk latency、容量偏りを確認する順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0091。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37919,7 +37919,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000093",
-      "text": "本番環境でNAS NFS shareに関する問題が発生しています。特定クライアントだけ stale file handle が出る状況です。export設定、mount option、サーバーログの切り分け方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0092。",
+      "text": "本番環境のストレージ基盤でZFS poolに関する問題が発生しています。filesystem pool の scrub 後 checksum error 増加という状況です。アプリケーションではなくストレージ担当として調査したいです。zpool status、SMART、冗長性、disk交換判断の見方を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0092。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37942,7 +37942,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000094",
-      "text": "検証環境でiSCSI LUNに関する問題が発生しています。片系pathが落ちてmultipathがdegradedになっている状況です。multipath、target、switch port、failbackの確認順序を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0093。",
+      "text": "検証環境のストレージ基盤でNAS NFS shareに関する問題が発生しています。file storage share で stale file handle が出るという状況です。アプリケーションではなくストレージ担当として調査したいです。export設定、mount option、inode、NAS側イベントログの切り分けを、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0093。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37965,7 +37965,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000095",
-      "text": "夜間バッチ後でRAID10 arrayに関する問題が発生しています。ディスク交換後のrebuildが途中で止まる状況です。コントローラログ、予備ディスク、整合性チェックの進め方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0094。",
+      "text": "夜間バッチ後のストレージ基盤でiSCSI LUNに関する問題が発生しています。block storage volume の片系pathがdegradedになっているという状況です。アプリケーションではなくストレージ担当として調査したいです。LUN状態、target設定、multipath、volume側ログの確認順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0094。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -37988,7 +37988,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000096",
-      "text": "障害対応中でS3 bucket lifecycleに関する問題が発生しています。古いオブジェクトが想定どおりGlacierへ移行しない状況です。lifecycle rule、versioning、prefix条件、課金影響の確認方法を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0095。",
+      "text": "障害対応中のストレージ基盤でRAID10 arrayに関する問題が発生しています。disk array のrebuildが途中で止まるという状況です。アプリケーションではなくストレージ担当として調査したいです。controller log、spare disk、consistency check、書き込み保護の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0095。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38011,7 +38011,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000097",
-      "text": "移行リハーサル中でbackup repositoryに関する問題が発生しています。増分バックアップの保存先容量が急増している状況です。保持期間、重複排除、世代管理、復元性の点検手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0096。",
+      "text": "移行リハーサル中のストレージ基盤でS3 bucket lifecycleに関する問題が発生しています。object storage の古いオブジェクトがGlacierへ移行しないという状況です。アプリケーションではなくストレージ担当として調査したいです。bucket lifecycle、versioning、prefix条件、object数と課金影響の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0096。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38034,7 +38034,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000098",
-      "text": "本番環境でSMB shareに関する問題が発生しています。クォータ到達後に一部ユーザーだけ書き込みできない状況です。ACL、quota、ロックファイル、監査ログの見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0097。",
+      "text": "本番環境のストレージ基盤でbackup repositoryに関する問題が発生しています。backup storage の保存先容量が急増しているという状況です。アプリケーションではなくストレージ担当として調査したいです。retention、dedupe、世代管理、restore可能性の点検を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0097。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38057,7 +38057,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000099",
-      "text": "検証環境でEBS volumeに関する問題が発生しています。snapshot 作成が長時間 pending のまま進まない状況です。I/O負荷、変更ブロック量、スナップショット依存関係の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0098。",
+      "text": "検証環境のストレージ基盤でSMB shareに関する問題が発生しています。file storage share のquota到達後に書き込みできないという状況です。アプリケーションではなくストレージ担当として調査したいです。share quota、ACL、ロックファイル、storage監査ログの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0098。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38080,7 +38080,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000100",
-      "text": "夜間バッチ後でobject storage replicationに関する問題が発生しています。別リージョンへの複製遅延が大きい状況です。replication rule、権限、未複製オブジェクト数の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0099。",
+      "text": "夜間バッチ後のストレージ基盤でEBS volumeに関する問題が発生しています。block storage snapshot が長時間 pending のまま進まないという状況です。アプリケーションではなくストレージ担当として調査したいです。volume I/O、changed block量、snapshot依存関係の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0099。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38103,7 +38103,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000101",
-      "text": "障害対応中でCeph OSDに関する問題が発生しています。slow ops が増えて recovery/backfill が進まない状況です。ceph -s、osd perf、PG状態、ディスクI/Oを順に確認する手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0100。",
+      "text": "障害対応中のストレージ基盤でobject storage replicationに関する問題が発生しています。object storage の別リージョン複製遅延が大きいという状況です。アプリケーションではなくストレージ担当として調査したいです。replication rule、bucket権限、未複製object数、storage側キューの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0100。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38126,7 +38126,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000102",
-      "text": "移行リハーサル中でZFS poolに関する問題が発生しています。scrub 後に checksum error が増えている状況です。zpool status、SMART、冗長性、交換判断の見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0101。",
+      "text": "移行リハーサル中のストレージ基盤でCeph OSDに関する問題が発生しています。storage cluster の slow ops と recovery/backfill 停滞という状況です。アプリケーションではなくストレージ担当として調査したいです。ceph -s、PG状態、OSD disk latency、容量偏りを確認する順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0101。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38149,7 +38149,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000103",
-      "text": "本番環境でNAS NFS shareに関する問題が発生しています。特定クライアントだけ stale file handle が出る状況です。export設定、mount option、サーバーログの切り分け方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0102。",
+      "text": "本番環境のストレージ基盤でZFS poolに関する問題が発生しています。filesystem pool の scrub 後 checksum error 増加という状況です。アプリケーションではなくストレージ担当として調査したいです。zpool status、SMART、冗長性、disk交換判断の見方を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0102。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38172,7 +38172,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000104",
-      "text": "検証環境でiSCSI LUNに関する問題が発生しています。片系pathが落ちてmultipathがdegradedになっている状況です。multipath、target、switch port、failbackの確認順序を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0103。",
+      "text": "検証環境のストレージ基盤でNAS NFS shareに関する問題が発生しています。file storage share で stale file handle が出るという状況です。アプリケーションではなくストレージ担当として調査したいです。export設定、mount option、inode、NAS側イベントログの切り分けを、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0103。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38195,7 +38195,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000105",
-      "text": "夜間バッチ後でRAID10 arrayに関する問題が発生しています。ディスク交換後のrebuildが途中で止まる状況です。コントローラログ、予備ディスク、整合性チェックの進め方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0104。",
+      "text": "夜間バッチ後のストレージ基盤でiSCSI LUNに関する問題が発生しています。block storage volume の片系pathがdegradedになっているという状況です。アプリケーションではなくストレージ担当として調査したいです。LUN状態、target設定、multipath、volume側ログの確認順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0104。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38218,7 +38218,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000106",
-      "text": "障害対応中でS3 bucket lifecycleに関する問題が発生しています。古いオブジェクトが想定どおりGlacierへ移行しない状況です。lifecycle rule、versioning、prefix条件、課金影響の確認方法を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0105。",
+      "text": "障害対応中のストレージ基盤でRAID10 arrayに関する問題が発生しています。disk array のrebuildが途中で止まるという状況です。アプリケーションではなくストレージ担当として調査したいです。controller log、spare disk、consistency check、書き込み保護の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0105。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38241,7 +38241,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000107",
-      "text": "移行リハーサル中でbackup repositoryに関する問題が発生しています。増分バックアップの保存先容量が急増している状況です。保持期間、重複排除、世代管理、復元性の点検手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0106。",
+      "text": "移行リハーサル中のストレージ基盤でS3 bucket lifecycleに関する問題が発生しています。object storage の古いオブジェクトがGlacierへ移行しないという状況です。アプリケーションではなくストレージ担当として調査したいです。bucket lifecycle、versioning、prefix条件、object数と課金影響の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0106。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38264,7 +38264,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000108",
-      "text": "本番環境でSMB shareに関する問題が発生しています。クォータ到達後に一部ユーザーだけ書き込みできない状況です。ACL、quota、ロックファイル、監査ログの見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0107。",
+      "text": "本番環境のストレージ基盤でbackup repositoryに関する問題が発生しています。backup storage の保存先容量が急増しているという状況です。アプリケーションではなくストレージ担当として調査したいです。retention、dedupe、世代管理、restore可能性の点検を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0107。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38287,7 +38287,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000109",
-      "text": "検証環境でEBS volumeに関する問題が発生しています。snapshot 作成が長時間 pending のまま進まない状況です。I/O負荷、変更ブロック量、スナップショット依存関係の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0108。",
+      "text": "検証環境のストレージ基盤でSMB shareに関する問題が発生しています。file storage share のquota到達後に書き込みできないという状況です。アプリケーションではなくストレージ担当として調査したいです。share quota、ACL、ロックファイル、storage監査ログの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0108。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38310,7 +38310,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000110",
-      "text": "夜間バッチ後でobject storage replicationに関する問題が発生しています。別リージョンへの複製遅延が大きい状況です。replication rule、権限、未複製オブジェクト数の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0109。",
+      "text": "夜間バッチ後のストレージ基盤でEBS volumeに関する問題が発生しています。block storage snapshot が長時間 pending のまま進まないという状況です。アプリケーションではなくストレージ担当として調査したいです。volume I/O、changed block量、snapshot依存関係の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0109。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38333,7 +38333,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000111",
-      "text": "障害対応中でCeph OSDに関する問題が発生しています。slow ops が増えて recovery/backfill が進まない状況です。ceph -s、osd perf、PG状態、ディスクI/Oを順に確認する手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0110。",
+      "text": "障害対応中のストレージ基盤でobject storage replicationに関する問題が発生しています。object storage の別リージョン複製遅延が大きいという状況です。アプリケーションではなくストレージ担当として調査したいです。replication rule、bucket権限、未複製object数、storage側キューの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0110。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38356,7 +38356,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000112",
-      "text": "移行リハーサル中でZFS poolに関する問題が発生しています。scrub 後に checksum error が増えている状況です。zpool status、SMART、冗長性、交換判断の見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0111。",
+      "text": "移行リハーサル中のストレージ基盤でCeph OSDに関する問題が発生しています。storage cluster の slow ops と recovery/backfill 停滞という状況です。アプリケーションではなくストレージ担当として調査したいです。ceph -s、PG状態、OSD disk latency、容量偏りを確認する順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0111。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38379,7 +38379,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000113",
-      "text": "本番環境でNAS NFS shareに関する問題が発生しています。特定クライアントだけ stale file handle が出る状況です。export設定、mount option、サーバーログの切り分け方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0112。",
+      "text": "本番環境のストレージ基盤でZFS poolに関する問題が発生しています。filesystem pool の scrub 後 checksum error 増加という状況です。アプリケーションではなくストレージ担当として調査したいです。zpool status、SMART、冗長性、disk交換判断の見方を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0112。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38402,7 +38402,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000114",
-      "text": "検証環境でiSCSI LUNに関する問題が発生しています。片系pathが落ちてmultipathがdegradedになっている状況です。multipath、target、switch port、failbackの確認順序を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0113。",
+      "text": "検証環境のストレージ基盤でNAS NFS shareに関する問題が発生しています。file storage share で stale file handle が出るという状況です。アプリケーションではなくストレージ担当として調査したいです。export設定、mount option、inode、NAS側イベントログの切り分けを、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0113。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38425,7 +38425,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000115",
-      "text": "夜間バッチ後でRAID10 arrayに関する問題が発生しています。ディスク交換後のrebuildが途中で止まる状況です。コントローラログ、予備ディスク、整合性チェックの進め方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0114。",
+      "text": "夜間バッチ後のストレージ基盤でiSCSI LUNに関する問題が発生しています。block storage volume の片系pathがdegradedになっているという状況です。アプリケーションではなくストレージ担当として調査したいです。LUN状態、target設定、multipath、volume側ログの確認順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0114。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38448,7 +38448,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000116",
-      "text": "障害対応中でS3 bucket lifecycleに関する問題が発生しています。古いオブジェクトが想定どおりGlacierへ移行しない状況です。lifecycle rule、versioning、prefix条件、課金影響の確認方法を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0115。",
+      "text": "障害対応中のストレージ基盤でRAID10 arrayに関する問題が発生しています。disk array のrebuildが途中で止まるという状況です。アプリケーションではなくストレージ担当として調査したいです。controller log、spare disk、consistency check、書き込み保護の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0115。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38471,7 +38471,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000117",
-      "text": "移行リハーサル中でbackup repositoryに関する問題が発生しています。増分バックアップの保存先容量が急増している状況です。保持期間、重複排除、世代管理、復元性の点検手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0116。",
+      "text": "移行リハーサル中のストレージ基盤でS3 bucket lifecycleに関する問題が発生しています。object storage の古いオブジェクトがGlacierへ移行しないという状況です。アプリケーションではなくストレージ担当として調査したいです。bucket lifecycle、versioning、prefix条件、object数と課金影響の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0116。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38494,7 +38494,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000118",
-      "text": "本番環境でSMB shareに関する問題が発生しています。クォータ到達後に一部ユーザーだけ書き込みできない状況です。ACL、quota、ロックファイル、監査ログの見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0117。",
+      "text": "本番環境のストレージ基盤でbackup repositoryに関する問題が発生しています。backup storage の保存先容量が急増しているという状況です。アプリケーションではなくストレージ担当として調査したいです。retention、dedupe、世代管理、restore可能性の点検を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0117。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38517,7 +38517,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000119",
-      "text": "検証環境でEBS volumeに関する問題が発生しています。snapshot 作成が長時間 pending のまま進まない状況です。I/O負荷、変更ブロック量、スナップショット依存関係の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0118。",
+      "text": "検証環境のストレージ基盤でSMB shareに関する問題が発生しています。file storage share のquota到達後に書き込みできないという状況です。アプリケーションではなくストレージ担当として調査したいです。share quota、ACL、ロックファイル、storage監査ログの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0118。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38540,7 +38540,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000120",
-      "text": "夜間バッチ後でobject storage replicationに関する問題が発生しています。別リージョンへの複製遅延が大きい状況です。replication rule、権限、未複製オブジェクト数の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0119。",
+      "text": "夜間バッチ後のストレージ基盤でEBS volumeに関する問題が発生しています。block storage snapshot が長時間 pending のまま進まないという状況です。アプリケーションではなくストレージ担当として調査したいです。volume I/O、changed block量、snapshot依存関係の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0119。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38563,7 +38563,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000121",
-      "text": "障害対応中でCeph OSDに関する問題が発生しています。slow ops が増えて recovery/backfill が進まない状況です。ceph -s、osd perf、PG状態、ディスクI/Oを順に確認する手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0120。",
+      "text": "障害対応中のストレージ基盤でobject storage replicationに関する問題が発生しています。object storage の別リージョン複製遅延が大きいという状況です。アプリケーションではなくストレージ担当として調査したいです。replication rule、bucket権限、未複製object数、storage側キューの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0120。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38586,7 +38586,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000122",
-      "text": "移行リハーサル中でZFS poolに関する問題が発生しています。scrub 後に checksum error が増えている状況です。zpool status、SMART、冗長性、交換判断の見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0121。",
+      "text": "移行リハーサル中のストレージ基盤でCeph OSDに関する問題が発生しています。storage cluster の slow ops と recovery/backfill 停滞という状況です。アプリケーションではなくストレージ担当として調査したいです。ceph -s、PG状態、OSD disk latency、容量偏りを確認する順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0121。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38609,7 +38609,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000123",
-      "text": "本番環境でNAS NFS shareに関する問題が発生しています。特定クライアントだけ stale file handle が出る状況です。export設定、mount option、サーバーログの切り分け方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0122。",
+      "text": "本番環境のストレージ基盤でZFS poolに関する問題が発生しています。filesystem pool の scrub 後 checksum error 増加という状況です。アプリケーションではなくストレージ担当として調査したいです。zpool status、SMART、冗長性、disk交換判断の見方を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0122。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38632,7 +38632,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000124",
-      "text": "検証環境でiSCSI LUNに関する問題が発生しています。片系pathが落ちてmultipathがdegradedになっている状況です。multipath、target、switch port、failbackの確認順序を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0123。",
+      "text": "検証環境のストレージ基盤でNAS NFS shareに関する問題が発生しています。file storage share で stale file handle が出るという状況です。アプリケーションではなくストレージ担当として調査したいです。export設定、mount option、inode、NAS側イベントログの切り分けを、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0123。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38655,7 +38655,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000125",
-      "text": "夜間バッチ後でRAID10 arrayに関する問題が発生しています。ディスク交換後のrebuildが途中で止まる状況です。コントローラログ、予備ディスク、整合性チェックの進め方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0124。",
+      "text": "夜間バッチ後のストレージ基盤でiSCSI LUNに関する問題が発生しています。block storage volume の片系pathがdegradedになっているという状況です。アプリケーションではなくストレージ担当として調査したいです。LUN状態、target設定、multipath、volume側ログの確認順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0124。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38678,7 +38678,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000126",
-      "text": "障害対応中でS3 bucket lifecycleに関する問題が発生しています。古いオブジェクトが想定どおりGlacierへ移行しない状況です。lifecycle rule、versioning、prefix条件、課金影響の確認方法を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0125。",
+      "text": "障害対応中のストレージ基盤でRAID10 arrayに関する問題が発生しています。disk array のrebuildが途中で止まるという状況です。アプリケーションではなくストレージ担当として調査したいです。controller log、spare disk、consistency check、書き込み保護の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0125。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38701,7 +38701,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000127",
-      "text": "移行リハーサル中でbackup repositoryに関する問題が発生しています。増分バックアップの保存先容量が急増している状況です。保持期間、重複排除、世代管理、復元性の点検手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0126。",
+      "text": "移行リハーサル中のストレージ基盤でS3 bucket lifecycleに関する問題が発生しています。object storage の古いオブジェクトがGlacierへ移行しないという状況です。アプリケーションではなくストレージ担当として調査したいです。bucket lifecycle、versioning、prefix条件、object数と課金影響の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0126。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38724,7 +38724,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000128",
-      "text": "本番環境でSMB shareに関する問題が発生しています。クォータ到達後に一部ユーザーだけ書き込みできない状況です。ACL、quota、ロックファイル、監査ログの見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0127。",
+      "text": "本番環境のストレージ基盤でbackup repositoryに関する問題が発生しています。backup storage の保存先容量が急増しているという状況です。アプリケーションではなくストレージ担当として調査したいです。retention、dedupe、世代管理、restore可能性の点検を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0127。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38747,7 +38747,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000129",
-      "text": "検証環境でEBS volumeに関する問題が発生しています。snapshot 作成が長時間 pending のまま進まない状況です。I/O負荷、変更ブロック量、スナップショット依存関係の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0128。",
+      "text": "検証環境のストレージ基盤でSMB shareに関する問題が発生しています。file storage share のquota到達後に書き込みできないという状況です。アプリケーションではなくストレージ担当として調査したいです。share quota、ACL、ロックファイル、storage監査ログの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0128。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38770,7 +38770,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000130",
-      "text": "夜間バッチ後でobject storage replicationに関する問題が発生しています。別リージョンへの複製遅延が大きい状況です。replication rule、権限、未複製オブジェクト数の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0129。",
+      "text": "夜間バッチ後のストレージ基盤でEBS volumeに関する問題が発生しています。block storage snapshot が長時間 pending のまま進まないという状況です。アプリケーションではなくストレージ担当として調査したいです。volume I/O、changed block量、snapshot依存関係の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0129。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38793,7 +38793,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000131",
-      "text": "障害対応中でCeph OSDに関する問題が発生しています。slow ops が増えて recovery/backfill が進まない状況です。ceph -s、osd perf、PG状態、ディスクI/Oを順に確認する手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0130。",
+      "text": "障害対応中のストレージ基盤でobject storage replicationに関する問題が発生しています。object storage の別リージョン複製遅延が大きいという状況です。アプリケーションではなくストレージ担当として調査したいです。replication rule、bucket権限、未複製object数、storage側キューの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0130。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38816,7 +38816,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000132",
-      "text": "移行リハーサル中でZFS poolに関する問題が発生しています。scrub 後に checksum error が増えている状況です。zpool status、SMART、冗長性、交換判断の見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0131。",
+      "text": "移行リハーサル中のストレージ基盤でCeph OSDに関する問題が発生しています。storage cluster の slow ops と recovery/backfill 停滞という状況です。アプリケーションではなくストレージ担当として調査したいです。ceph -s、PG状態、OSD disk latency、容量偏りを確認する順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0131。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38839,7 +38839,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000133",
-      "text": "本番環境でNAS NFS shareに関する問題が発生しています。特定クライアントだけ stale file handle が出る状況です。export設定、mount option、サーバーログの切り分け方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0132。",
+      "text": "本番環境のストレージ基盤でZFS poolに関する問題が発生しています。filesystem pool の scrub 後 checksum error 増加という状況です。アプリケーションではなくストレージ担当として調査したいです。zpool status、SMART、冗長性、disk交換判断の見方を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0132。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38862,7 +38862,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000134",
-      "text": "検証環境でiSCSI LUNに関する問題が発生しています。片系pathが落ちてmultipathがdegradedになっている状況です。multipath、target、switch port、failbackの確認順序を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0133。",
+      "text": "検証環境のストレージ基盤でNAS NFS shareに関する問題が発生しています。file storage share で stale file handle が出るという状況です。アプリケーションではなくストレージ担当として調査したいです。export設定、mount option、inode、NAS側イベントログの切り分けを、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0133。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38885,7 +38885,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000135",
-      "text": "夜間バッチ後でRAID10 arrayに関する問題が発生しています。ディスク交換後のrebuildが途中で止まる状況です。コントローラログ、予備ディスク、整合性チェックの進め方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0134。",
+      "text": "夜間バッチ後のストレージ基盤でiSCSI LUNに関する問題が発生しています。block storage volume の片系pathがdegradedになっているという状況です。アプリケーションではなくストレージ担当として調査したいです。LUN状態、target設定、multipath、volume側ログの確認順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0134。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38908,7 +38908,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000136",
-      "text": "障害対応中でS3 bucket lifecycleに関する問題が発生しています。古いオブジェクトが想定どおりGlacierへ移行しない状況です。lifecycle rule、versioning、prefix条件、課金影響の確認方法を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0135。",
+      "text": "障害対応中のストレージ基盤でRAID10 arrayに関する問題が発生しています。disk array のrebuildが途中で止まるという状況です。アプリケーションではなくストレージ担当として調査したいです。controller log、spare disk、consistency check、書き込み保護の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0135。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38931,7 +38931,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000137",
-      "text": "移行リハーサル中でbackup repositoryに関する問題が発生しています。増分バックアップの保存先容量が急増している状況です。保持期間、重複排除、世代管理、復元性の点検手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0136。",
+      "text": "移行リハーサル中のストレージ基盤でS3 bucket lifecycleに関する問題が発生しています。object storage の古いオブジェクトがGlacierへ移行しないという状況です。アプリケーションではなくストレージ担当として調査したいです。bucket lifecycle、versioning、prefix条件、object数と課金影響の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0136。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38954,7 +38954,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000138",
-      "text": "本番環境でSMB shareに関する問題が発生しています。クォータ到達後に一部ユーザーだけ書き込みできない状況です。ACL、quota、ロックファイル、監査ログの見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0137。",
+      "text": "本番環境のストレージ基盤でbackup repositoryに関する問題が発生しています。backup storage の保存先容量が急増しているという状況です。アプリケーションではなくストレージ担当として調査したいです。retention、dedupe、世代管理、restore可能性の点検を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0137。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -38977,7 +38977,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000139",
-      "text": "検証環境でEBS volumeに関する問題が発生しています。snapshot 作成が長時間 pending のまま進まない状況です。I/O負荷、変更ブロック量、スナップショット依存関係の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0138。",
+      "text": "検証環境のストレージ基盤でSMB shareに関する問題が発生しています。file storage share のquota到達後に書き込みできないという状況です。アプリケーションではなくストレージ担当として調査したいです。share quota、ACL、ロックファイル、storage監査ログの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0138。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -39000,7 +39000,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000140",
-      "text": "夜間バッチ後でobject storage replicationに関する問題が発生しています。別リージョンへの複製遅延が大きい状況です。replication rule、権限、未複製オブジェクト数の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0139。",
+      "text": "夜間バッチ後のストレージ基盤でEBS volumeに関する問題が発生しています。block storage snapshot が長時間 pending のまま進まないという状況です。アプリケーションではなくストレージ担当として調査したいです。volume I/O、changed block量、snapshot依存関係の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0139。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -39023,7 +39023,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000141",
-      "text": "障害対応中でCeph OSDに関する問題が発生しています。slow ops が増えて recovery/backfill が進まない状況です。ceph -s、osd perf、PG状態、ディスクI/Oを順に確認する手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0140。",
+      "text": "障害対応中のストレージ基盤でobject storage replicationに関する問題が発生しています。object storage の別リージョン複製遅延が大きいという状況です。アプリケーションではなくストレージ担当として調査したいです。replication rule、bucket権限、未複製object数、storage側キューの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0140。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -39046,7 +39046,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000142",
-      "text": "移行リハーサル中でZFS poolに関する問題が発生しています。scrub 後に checksum error が増えている状況です。zpool status、SMART、冗長性、交換判断の見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0141。",
+      "text": "移行リハーサル中のストレージ基盤でCeph OSDに関する問題が発生しています。storage cluster の slow ops と recovery/backfill 停滞という状況です。アプリケーションではなくストレージ担当として調査したいです。ceph -s、PG状態、OSD disk latency、容量偏りを確認する順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0141。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -39069,7 +39069,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000143",
-      "text": "本番環境でNAS NFS shareに関する問題が発生しています。特定クライアントだけ stale file handle が出る状況です。export設定、mount option、サーバーログの切り分け方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0142。",
+      "text": "本番環境のストレージ基盤でZFS poolに関する問題が発生しています。filesystem pool の scrub 後 checksum error 増加という状況です。アプリケーションではなくストレージ担当として調査したいです。zpool status、SMART、冗長性、disk交換判断の見方を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0142。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -39092,7 +39092,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000144",
-      "text": "検証環境でiSCSI LUNに関する問題が発生しています。片系pathが落ちてmultipathがdegradedになっている状況です。multipath、target、switch port、failbackの確認順序を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0143。",
+      "text": "検証環境のストレージ基盤でNAS NFS shareに関する問題が発生しています。file storage share で stale file handle が出るという状況です。アプリケーションではなくストレージ担当として調査したいです。export設定、mount option、inode、NAS側イベントログの切り分けを、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0143。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -39115,7 +39115,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000145",
-      "text": "夜間バッチ後でRAID10 arrayに関する問題が発生しています。ディスク交換後のrebuildが途中で止まる状況です。コントローラログ、予備ディスク、整合性チェックの進め方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0144。",
+      "text": "夜間バッチ後のストレージ基盤でiSCSI LUNに関する問題が発生しています。block storage volume の片系pathがdegradedになっているという状況です。アプリケーションではなくストレージ担当として調査したいです。LUN状態、target設定、multipath、volume側ログの確認順序を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0144。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -39138,7 +39138,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000146",
-      "text": "障害対応中でS3 bucket lifecycleに関する問題が発生しています。古いオブジェクトが想定どおりGlacierへ移行しない状況です。lifecycle rule、versioning、prefix条件、課金影響の確認方法を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0145。",
+      "text": "障害対応中のストレージ基盤でRAID10 arrayに関する問題が発生しています。disk array のrebuildが途中で止まるという状況です。アプリケーションではなくストレージ担当として調査したいです。controller log、spare disk、consistency check、書き込み保護の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0145。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -39161,7 +39161,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000147",
-      "text": "移行リハーサル中でbackup repositoryに関する問題が発生しています。増分バックアップの保存先容量が急増している状況です。保持期間、重複排除、世代管理、復元性の点検手順を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0146。",
+      "text": "移行リハーサル中のストレージ基盤でS3 bucket lifecycleに関する問題が発生しています。object storage の古いオブジェクトがGlacierへ移行しないという状況です。アプリケーションではなくストレージ担当として調査したいです。bucket lifecycle、versioning、prefix条件、object数と課金影響の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0146。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -39184,7 +39184,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000148",
-      "text": "本番環境でSMB shareに関する問題が発生しています。クォータ到達後に一部ユーザーだけ書き込みできない状況です。ACL、quota、ロックファイル、監査ログの見方を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0147。",
+      "text": "本番環境のストレージ基盤でbackup repositoryに関する問題が発生しています。backup storage の保存先容量が急増しているという状況です。アプリケーションではなくストレージ担当として調査したいです。retention、dedupe、世代管理、restore可能性の点検を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0147。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -39207,7 +39207,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000149",
-      "text": "検証環境でEBS volumeに関する問題が発生しています。snapshot 作成が長時間 pending のまま進まない状況です。I/O負荷、変更ブロック量、スナップショット依存関係の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0148。",
+      "text": "検証環境のストレージ基盤でSMB shareに関する問題が発生しています。file storage share のquota到達後に書き込みできないという状況です。アプリケーションではなくストレージ担当として調査したいです。share quota、ACL、ロックファイル、storage監査ログの確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0148。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
@@ -39230,7 +39230,7 @@
     },
     {
       "question_id": "supplement2-dev-storage-000150",
-      "text": "夜間バッチ後でobject storage replicationに関する問題が発生しています。別リージョンへの複製遅延が大きい状況です。replication rule、権限、未複製オブジェクト数の確認を、影響確認から一次対応まで順序立てて教えてください。補助ケース ST-dev-0149。",
+      "text": "夜間バッチ後のストレージ基盤でEBS volumeに関する問題が発生しています。block storage snapshot が長時間 pending のまま進まないという状況です。アプリケーションではなくストレージ担当として調査したいです。volume I/O、changed block量、snapshot依存関係の確認を、データ保護と復旧リスクを含めて順序立てて教えてください。補助ケース ST-dev-0149。",
       "gold_label": "Storage",
       "label_id": 0,
       "target_model": "storage-specialist",
