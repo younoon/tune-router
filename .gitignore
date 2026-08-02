@@ -1,5 +1,4 @@
 tmp/
-poc/artifacts/report*.md
 poc/artifacts/predictions_*.json
 poc/artifacts/*_mixed.json
 poc/artifacts/dataset2.json
