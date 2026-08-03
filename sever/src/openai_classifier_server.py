@@ -19,7 +19,7 @@ if str(POC_SRC) not in sys.path:
     sys.path.insert(0, str(POC_SRC))
 
 from config import LABELS, ROUTER_BASE_MODEL  # noqa: E402
-from qwen_router import import_training_deps, load_qwen_router  # noqa: E402
+from qwen_router import import_inference_deps, load_qwen_router  # noqa: E402
 
 
 MAX_BODY_BYTES = 1 << 20
@@ -29,7 +29,7 @@ class RouterClassifier:
     def __init__(self, args: argparse.Namespace) -> None:
         self.model_name = args.model_name
         self.max_length = args.max_length
-        self.deps = import_training_deps()
+        self.deps = import_inference_deps()
         self.tokenizer, self.model = load_qwen_router(
             args.base_model,
             resolve_path(args.adapter),
